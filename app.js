@@ -40,20 +40,9 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
 // Routes
-app.get("/", (req, res)=>{
-    res.render("chats/join");
-});
-
-app.route("/status").get((req, res)=>{
-    res.status(200).json({
-        message: "Server is up and running."
-    })
-});
-
-app.route("/chats")
-    .get((req, res)=>{
-        res.render("chats/chat");
-    })
+// Routes
+const chatRouter = require("./routes/chat");
+app.use("/app/chat", chatRouter);
 
 // Connecting socket io
 io.on("connection", (socket)=>{

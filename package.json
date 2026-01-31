@@ -4,8 +4,8 @@
   "description": "A nodejs app that uses web sockets for chat feature",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js",
-    "devstart": "env-cmd -f ./configs/dev.env nodemon app.js",
+    "start": "bun app.js",
+    "devstart": "env-cmd -f ./configs/dev.env bun app.js",
     "test": "env-cmd -f ./configs/test.env jest --watchAll --runInBand --detectOpenHandles"
   },
   "author": "HarshitRV",
