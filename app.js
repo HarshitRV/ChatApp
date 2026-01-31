@@ -25,7 +25,9 @@ const {
 // Declarations.
 const app = express();
 const server = http.createServer(app);
-const io = socketio(server);
+const io = socketio(server, {
+    path: '/app/chat/socket.io'
+});
 
 const PORT = process.env.PORT || 3000;
 
@@ -35,7 +37,7 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "/views"));
 app.use(cors());
 app.use(morgan("dev"));
-app.use(express.static(path.join(__dirname, "public")));
+app.use("/app/chat", express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 

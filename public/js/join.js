@@ -1,7 +1,9 @@
 console.log("join page script loaded...");
 document.getElementById("page-title").textContent = "Join";
 
-const socket = io();
+const socket = io({
+    path: '/app/chat/socket.io'
+});
 
 const joinRoomForm = document.getElementById("join-room-form");
 joinRoomForm.addEventListener("submit", (e)=>{

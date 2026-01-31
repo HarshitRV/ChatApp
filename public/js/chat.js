@@ -4,7 +4,9 @@ console.log("chat.js loaded...")
 document.getElementById("page-title").textContent = "Chat Room";
 
 // Declarations -------------------------------------------------------------------
-const socket = io();
+const socket = io({
+  path: '/app/chat/socket.io'
+});
 const inputMessageElement = document.getElementById("message");
 const messagesDiv = document.getElementById("messages");
 const sendMessageBtn = document.getElementById("sendMessageBtn");
